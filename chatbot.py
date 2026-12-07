@@ -21,13 +21,13 @@ EMBEDDING_MODEL = "text-embedding-3-large"
 CHAT_MODEL = "gpt-5-mini"
 
 MARKDOWN_SEPARATORS = [
-    "\n#{1,6} ",    # HEADDOWN 1-6
-    "```\n",        # CODE BLOCK
-    "\n\\*\\*\\*+\n", # Các đường kẻ ngang phân cách (***, ---, ___)
+    "\n#{1,6} ",  # HEADDOWN 1-6
+    "```\n",  # CODE BLOCK
+    "\n\\*\\*\\*+\n",  # Các đường kẻ ngang phân cách (***, ---, ___)
     "\n---+\n",
     "\n___+\n",
-    "\n\n",         # Hết đoạn văn
-    "\n",           # Xuống dòng
+    "\n\n",  # Hết đoạn văn
+    "\n",  # Xuống dòng
     " ",
     "",
 ]
@@ -50,7 +50,8 @@ def load_documents(path=PAPERS_DIR):
     loader = DirectoryLoader(
         path=path,
         glob="**/*.pdf",
-        loader_cls=UnstructuredFileLoader,   # UnstructuredFileLoader trong Langchain là class dùng để đọc data từ các loại file khác nhau: pdf, docs, excel, powerpoint,
+        loader_cls=UnstructuredFileLoader,
+        # UnstructuredFileLoader trong Langchain là class dùng để đọc data từ các loại file khác nhau: pdf, docs, excel, powerpoint,
         show_progress=True,
         use_multithreading=True,
     )
@@ -60,8 +61,8 @@ def load_documents(path=PAPERS_DIR):
 def split_documents(docs):
     """Split documents into overlapping chunks."""
     text_splitter = RecursiveCharacterTextSplitter(
-        chunk_size=CHUNK_SIZE,   # chia đoạn chunk con không quá 1200 characters chứ không phải 1200 token hay từ.
-        chunk_overlap=CHUNK_OVERLAP,   # giao của các chunk, để tránh trường hợp khi cắt thì nất nghĩa
+        chunk_size=CHUNK_SIZE,  # chia đoạn chunk con không quá 1200 characters chứ không phải 1200 token hay từ.
+        chunk_overlap=CHUNK_OVERLAP,  # giao của các chunk, để tránh trường hợp khi cắt thì nất nghĩa
         add_start_index=True,  # lưu lại vị trí bắt đầu của mỗi chunk trong tài liệu gốc  -> để bot trả về nguồn
         strip_whitespace=True,  # loại bỏ khoảng trắng ở đầu và cuối
         separators=MARKDOWN_SEPARATORS,
@@ -80,9 +81,12 @@ def build_retriever(splits, k=TOP_K):
         embedding=embeddings,
         distance_strategy=DistanceStrategy.COSINE,
     )
+    # Plain top-k search: always return the k closest chunks.
+    # The old "similarity_score_threshold" with 0.0 silently dropped chunks: with this
+    # FAISS setup the relevance score is roughly 2*cos - 1, so 0.0 meant cos >= 0.5.
     return vectorstore.as_retriever(
-        search_type="similarity_score_threshold",
-        search_kwargs={"k": k, "score_threshold": 0.0},
+        search_type="similarity",
+        search_kwargs={"k": k},
     )
 
 
@@ -92,14 +96,15 @@ def build_chain(retriever):
 
     llm = ChatOpenAI(
         model=CHAT_MODEL,
-        temperature=0,      # mức độ ngẫu nhiên trong câu trloi của model, càng cao thì càng sáng tạo
+        temperature=0,  # mức độ ngẫu nhiên trong câu trloi của model, càng cao thì càng sáng tạo
     )
 
-    rag_chain = (          # pipeline toàn bộ bước vận hành của chatbot
-        {"context": retriever, "question": RunnablePassthrough()}    # nhận câu hỏi input từ người dùng, lấy ngữ cảnh liên quan từ retriever
-        | prompt          # nhét toàn bộ input và context này vào trong prompt
-        | llm             # gửi prompt cho llm
-        | StrOutputParser()   #output
+    rag_chain = (  # pipeline toàn bộ bước vận hành của chatbot
+            {"context": retriever,
+             "question": RunnablePassthrough()}  # nhận câu hỏi input từ người dùng, lấy ngữ cảnh liên quan từ retriever
+            | prompt  # nhét toàn bộ input và context này vào trong prompt
+            | llm  # gửi prompt cho llm
+            | StrOutputParser()  # output
     )
     return rag_chain
 
