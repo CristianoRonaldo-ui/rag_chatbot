@@ -8,45 +8,12 @@ Metrics:
 """
 
 import json
-import re
 
 from chatbot import TOP_K, build_rag
+from grading import abstained, answer_correct, retrieval_hit
 
 QUESTIONS_PATH = "eval/questions.json"
 RESULTS_PATH = "eval/results.json"
-IDK_PHRASE = "i don't know"
-
-
-def normalize(text):
-    """Lowercase, unify apostrophes, drop thousands separators, collapse whitespace."""
-    text = text.lower().replace("\u2019", "'")
-    text = re.sub(r"(?<=\d),(?=\d{3}\b)", "", text)   # "5,000" -> "5000"
-    return re.sub(r"\s+", " ", text).strip()
-
-
-def retrieval_hit(docs, item):
-    """True if a retrieved chunk from the expected paper contains any evidence phrase."""
-    for doc in docs:
-        if not doc.metadata.get("source", "").endswith(item["source"]):
-            continue
-        content = normalize(doc.page_content)
-        if any(normalize(phrase) in content for phrase in item["evidence_any"]):
-            return True
-    return False
-
-
-def answer_correct(answer, item):
-    """True if every keyword group has at least one accepted spelling in the answer."""
-    text = normalize(answer)
-    return all(
-        any(normalize(option) in text for option in group)
-        for group in item["must_include"]
-    )
-
-
-def abstained(answer):
-    """True if the bot refused with the phrase required by the prompt."""
-    return IDK_PHRASE in normalize(answer)
 
 
 def evaluate(items, retriever, chain):
