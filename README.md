@@ -24,12 +24,15 @@ A retrieval-augmented generation (RAG) chatbot that answers questions **only** f
 rag-chatbot/
 ├── chatbot.py              # the RAG pipeline (load -> split -> embed -> retrieve -> generate)
 ├── evaluate.py             # runs the evaluation set and reports the metrics
+├── grading.py              # scoring rules used by evaluate.py
+├── tests/                  # tests for the scoring rules (no API key needed)
 ├── eval/
 │   ├── questions.json      # 27 hand-written questions with expected evidence and keywords
 │   ├── results.json        # results with plain top-5 retrieval (current setup)
 │   └── results_threshold.json  # results with the old score-threshold retriever
 ├── papers/                 # the documents the chatbot answers from
 ├── requirements.txt        # pinned dependency versions
+├── requirements-dev.txt    # pytest
 └── .env                    # your OpenAI API key (not committed)
 ```
 
@@ -59,6 +62,13 @@ Run the evaluation:
 
 ```bash
 python evaluate.py
+```
+
+Run the tests (no API key needed):
+
+```bash
+pip install -r requirements-dev.txt
+python -m pytest
 ```
 
 ## Example
@@ -95,7 +105,7 @@ Each answerable question lists an **evidence phrase** copied from the paper and 
 | Metric | Definition |
 |---|---|
 | Retrieval hit rate @5 | share of answerable questions where a retrieved chunk from the right paper contains the evidence |
-| Answer accuracy | share of answerable questions whose answer contains every required keyword |
+| Answer accuracy | share of answerable questions whose answer contains every required keyword (numbers must match in full, citations are ignored) |
 | False refusals | answerable questions where the bot said "I don't know" |
 | Abstention rate | share of unanswerable questions where the bot correctly said "I don't know" |
 
