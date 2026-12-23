@@ -8,7 +8,7 @@ A retrieval-augmented generation (RAG) chatbot that answers questions **only** f
 2. **Split:** `RecursiveCharacterTextSplitter` cuts the text into ~1,200-character chunks with 200 characters of overlap, keeping each chunk's start position.
 3. **Embed & index:** chunks are embedded with `text-embedding-3-large` and stored in a FAISS index (cosine distance).
 4. **Retrieve:** the 5 chunks closest to the question are returned.
-5. **Generate:** `gpt-5-mini` (temperature 0) answers using only the retrieved context. If the answer is not in the context, it must reply *"I don't know based on the provided documents."*
+5. **Generate:** `gpt-6-luna` answers using only the retrieved context. If the answer is not in the context, it must reply *"I don't know based on the provided documents."*
 
 ## Tech stack
 
@@ -111,10 +111,13 @@ Each answerable question lists an **evidence phrase** copied from the paper and 
 
 ### Results
 
-| Retriever | Hit rate @5 | Answer accuracy | False refusals | Abstention |
-|---|---|---|---|---|
-| `similarity_score_threshold`, threshold 0.0 (original) | 95.5% (21/22) | 95.5% (21/22) | 1 | 100% (5/5) |
-| **Plain top-5 `similarity` (current)** | **100% (22/22)** | **100% (22/22)** | **0** | **100% (5/5)** |
+| Retriever | Model | Hit rate @5 | Answer accuracy | False refusals | Abstention |
+|---|---|---|---|---|---|
+| `similarity_score_threshold`, threshold 0.0 (original) | `gpt-5-mini` | 95.5% (21/22) | 95.5% (21/22) | 1 | 100% (5/5) |
+| Plain top-5 `similarity` | `gpt-5-mini` | 100% (22/22) | 100% (22/22) | 0 | 100% (5/5) |
+| **Plain top-5 `similarity` (current)** | **`gpt-6-luna`** | **100% (22/22)** | **100% (22/22)** | **0** | **100% (5/5)** |
+
+OpenAI shut down `gpt-5-mini` on 11 December 2026, so the chatbot now uses `gpt-6-luna`. The first two rows can no longer be reproduced.
 
 ### What the evaluation uncovered
 
@@ -130,6 +133,7 @@ After switching to plain top-5 retrieval, every question receives 5 chunks. Abst
 ### Limitations
 
 - **Small and easy test set.** 27 questions written by someone who had read the papers, often using wording close to the source text, which makes retrieval easier. Five unanswerable questions is too few for strong claims.
+- **Answers vary between runs.** `gpt-6-luna` does not support `temperature=0`, and each result comes from a single run.
 - **Keyword grading.** An answer that contains the right number passes, even if the surrounding explanation is wrong.
 - **Citations are not graded.** The prompt asks for `(source:page)`, but the loader does not store page numbers, so the model cites the chunk's character offset (e.g. `:7192`) instead.
 - **No index caching.** The FAISS index is rebuilt (and the documents re-embedded) on every run.

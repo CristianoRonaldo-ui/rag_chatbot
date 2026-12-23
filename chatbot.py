@@ -18,7 +18,7 @@ CHUNK_SIZE = 1200
 CHUNK_OVERLAP = 200
 TOP_K = 5
 EMBEDDING_MODEL = "text-embedding-3-large"
-CHAT_MODEL = "gpt-5-mini"
+CHAT_MODEL = "gpt-6-luna"
 
 MARKDOWN_SEPARATORS = [
     "\n#{1,6} ",  # HEADDOWN 1-6
@@ -94,10 +94,7 @@ def build_chain(retriever):
     """Build the question -> context -> prompt -> LLM -> answer pipeline."""
     prompt = ChatPromptTemplate.from_template(TEMPLATE)
 
-    llm = ChatOpenAI(
-        model=CHAT_MODEL,
-        temperature=0,  # mức độ ngẫu nhiên trong câu trloi của model, càng cao thì càng sáng tạo
-    )
+    llm = ChatOpenAI(model=CHAT_MODEL)  # gpt-6-luna only supports the default temperature
 
     rag_chain = (  # pipeline toàn bộ bước vận hành của chatbot
             {"context": retriever,
