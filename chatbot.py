@@ -1,11 +1,15 @@
 import os
+from bisect import bisect_right
+from itertools import groupby
+from pathlib import Path
 
 os.environ["KMP_DUPLICATE_LIB_OK"] = "TRUE"  # allow faiss and torch to share OpenMP on macOS
 
 from dotenv import load_dotenv
-from langchain_community.document_loaders import DirectoryLoader, UnstructuredFileLoader
+from langchain_community.document_loaders import PyPDFDirectoryLoader
 from langchain_community.vectorstores import FAISS
 from langchain_community.vectorstores.utils import DistanceStrategy
+from langchain_core.documents import Document
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.runnables import RunnablePassthrough
@@ -39,27 +43,31 @@ TEMPLATE = (
     "2) If the answer is not clearly contained in the context, say: "
     "\"I don't know based on the provided documents.\"\n"
     "3) Do NOT use outside knowledge, guessing, or web information.\n"
-    "4) If applicable, cite sources as (source:page) using the metadata.\n\n"
+    "4) Each passage starts with its source in square brackets. Cite the passages you used, "
+    "in parentheses with the same file name and page, e.g. (Report.pdf, p. 3).\n\n"
     "Context:\n{context}\n\n"
     "Question: {question}"
 )
 
 
 def load_documents(path=PAPERS_DIR):
-    """Load every PDF in the folder."""
-    loader = DirectoryLoader(
-        path=path,
-        glob="**/*.pdf",
-        loader_cls=UnstructuredFileLoader,
-        # UnstructuredFileLoader trong Langchain là class dùng để đọc data từ các loại file khác nhau: pdf, docs, excel, powerpoint,
-        show_progress=True,
-        use_multithreading=True,
-    )
-    return loader.load()  # đọc dữ liệu vào
+    """Load every PDF in the folder as one document that remembers where each page starts."""
+    pages = PyPDFDirectoryLoader(path, recursive=True).load()  # đọc dữ liệu vào
+    docs = []
+    for source, group in groupby(pages, key=lambda page: page.metadata["source"]):
+        text, page_starts = "", []
+        for page in group:
+            page_starts.append(len(text))
+            text += page.page_content + "\n"
+        docs.append(Document(page_content=text, metadata={"source": source, "page_starts": page_starts}))
+    return docs
 
 
 def split_documents(docs):
-    """Split documents into overlapping chunks."""
+    """Split documents into overlapping chunks and record the pages each chunk covers.
+
+    Splitting the whole text, not page by page, keeps passages that cross a page break together.
+    """
     text_splitter = RecursiveCharacterTextSplitter(
         chunk_size=CHUNK_SIZE,  # chia đoạn chunk con không quá 1200 characters chứ không phải 1200 token hay từ.
         chunk_overlap=CHUNK_OVERLAP,  # giao của các chunk, để tránh trường hợp khi cắt thì nất nghĩa
@@ -68,7 +76,14 @@ def split_documents(docs):
         separators=MARKDOWN_SEPARATORS,
         is_separator_regex=True,
     )
-    return text_splitter.split_documents(docs)
+    chunks = text_splitter.split_documents(docs)
+    for chunk in chunks:
+        page_starts = chunk.metadata.pop("page_starts")
+        start = chunk.metadata["start_index"]
+        end = start + len(chunk.page_content) - 1
+        chunk.metadata["first_page"] = bisect_right(page_starts, start)
+        chunk.metadata["last_page"] = bisect_right(page_starts, end)
+    return chunks
 
 
 def build_retriever(splits, k=TOP_K):
@@ -90,6 +105,16 @@ def build_retriever(splits, k=TOP_K):
     )
 
 
+def format_docs(docs):
+    """Join the retrieved chunks, each labelled with its file name and page number(s)."""
+    passages = []
+    for doc in docs:
+        first, last = doc.metadata["first_page"], doc.metadata["last_page"]
+        pages = f"p. {first}" if first == last else f"pp. {first}-{last}"
+        passages.append(f"[{Path(doc.metadata['source']).name}, {pages}]\n{doc.page_content}")
+    return "\n\n".join(passages)
+
+
 def build_chain(retriever):
     """Build the question -> context -> prompt -> LLM -> answer pipeline."""
     prompt = ChatPromptTemplate.from_template(TEMPLATE)
@@ -97,7 +122,7 @@ def build_chain(retriever):
     llm = ChatOpenAI(model=CHAT_MODEL)  # gpt-6-luna only supports the default temperature
 
     rag_chain = (  # pipeline toàn bộ bước vận hành của chatbot
-            {"context": retriever,
+            {"context": retriever | format_docs,
              "question": RunnablePassthrough()}  # nhận câu hỏi input từ người dùng, lấy ngữ cảnh liên quan từ retriever
             | prompt  # nhét toàn bộ input và context này vào trong prompt
             | llm  # gửi prompt cho llm

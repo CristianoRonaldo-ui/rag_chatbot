@@ -42,6 +42,11 @@ def test_keyword_rejected(text, keyword):
     "(papers/A.pdf:7; papers/B.pdf:7)",
     "(source:7)",
     "papers/A.pdf:7",
+    "(A.pdf, p. 7)",
+    "(A.pdf, p. 7; B.pdf, p. 7)",
+    "[A.pdf, p. 7]",
+    "A.pdf, p. 7",
+    "A.pdf, pp. 6-7",
 ])
 def test_numbers_in_citations_do_not_count(citation):
     assert not answer_correct(f"They compared five classifiers {citation}.", item(["seven", "7"]))

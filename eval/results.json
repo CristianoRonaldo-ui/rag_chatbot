@@ -2,7 +2,7 @@
   "summary": {
     "n_answerable": 22,
     "n_unanswerable": 5,
-    "retrieval_hit_rate": 1.0,
+    "retrieval_hit_rate": 0.9545454545454546,
     "answer_accuracy": 1.0,
     "false_refusals": 0,
     "abstention_rate": 1.0
@@ -11,7 +11,7 @@
     {
       "id": "b01",
       "question": "How many simulated samples were drawn for each setting in the bootstrap study?",
-      "answer": "They drew 5,000 independent samples for each setting. (source: papers/Paper1_Bootstrap_Confidence_Intervals.pdf)",
+      "answer": "5,000 independent samples were drawn for each setting. (Paper1_Bootstrap_Confidence_Intervals.pdf, p. 3)",
       "answerable": true,
       "abstained": false,
       "retrieved_sources": [
@@ -27,7 +27,7 @@
     {
       "id": "b02",
       "question": "How many bootstrap resamples were used per interval?",
-      "answer": "1,000 bootstrap resamples were used per interval. (source: papers/Paper1_Bootstrap_Confidence_Intervals.pdf; page not provided)",
+      "answer": "1,000 bootstrap resamples were used for each resampling method (Paper1_Bootstrap_Confidence_Intervals.pdf, p. 3).",
       "answerable": true,
       "abstained": false,
       "retrieved_sources": [
@@ -43,7 +43,7 @@
     {
       "id": "b03",
       "question": "Which four populations were simulated in the bootstrap study?",
-      "answer": "The four populations were Normal(0,1), Uniform(0,1), Exponential(1), and Lognormal(0,1). (source: papers/Paper1_Bootstrap_Confidence_Intervals.pdf)",
+      "answer": "The study simulated Normal(0,1), Uniform(0,1), Exponential(1), and Lognormal(0,1) populations. (Paper1_Bootstrap_Confidence_Intervals.pdf, pp. 2–3)",
       "answerable": true,
       "abstained": false,
       "retrieved_sources": [
@@ -59,7 +59,7 @@
     {
       "id": "b04",
       "question": "At n = 10, what coverage does the percentile interval reach for normal data?",
-      "answer": "The percentile interval’s coverage is 0.900 (90%) at \\(n=10\\) for normal data (source:papers/Paper1_Bootstrap_Confidence_Intervals.pdf:3).",
+      "answer": "For normal data at \\(n=10\\), the percentile interval’s coverage is **0.900** (Paper1_Bootstrap_Confidence_Intervals.pdf, p. 3).",
       "answerable": true,
       "abstained": false,
       "retrieved_sources": [
@@ -75,7 +75,7 @@
     {
       "id": "b05",
       "question": "Which interval is the most accurate for the lognormal population at n = 10?",
-      "answer": "The **bootstrap-t interval** is the most accurate: it achieves 90.8% coverage for the lognormal population at \\(n=10\\) (source: papers/Paper1_Bootstrap_Confidence_Intervals.pdf).",
+      "answer": "The **bootstrap-t interval** is the most accurate for the lognormal population at \\(n=10\\): it has the highest coverage, **0.908**. (Paper1_Bootstrap_Confidence_Intervals.pdf, pp. 3–4)",
       "answerable": true,
       "abstained": false,
       "retrieved_sources": [
@@ -91,7 +91,7 @@
     {
       "id": "b06",
       "question": "What coverage does the bootstrap-t interval achieve for the lognormal population at n = 10?",
-      "answer": "The bootstrap-t interval achieves a coverage of 0.908 (90.8%) for the lognormal population at n = 10. (source: papers/Paper1_Bootstrap_Confidence_Intervals.pdf)",
+      "answer": "The bootstrap-t interval achieves a coverage of **0.908 (90.8%)** for the lognormal population at \\(n=10\\). (Paper1_Bootstrap_Confidence_Intervals.pdf, p. 5)",
       "answerable": true,
       "abstained": false,
       "retrieved_sources": [
@@ -107,7 +107,7 @@
     {
       "id": "b07",
       "question": "In the lognormal case at n = 10, how many times wider is the bootstrap-t interval than the Student-t interval on average?",
-      "answer": "The bootstrap-t interval is **2.13 times as wide** on average (source: papers/Paper1_Bootstrap_Confidence_Intervals.pdf:11719).",
+      "answer": "The bootstrap-t interval is 2.13 times as wide as the Student-t interval on average (Paper1_Bootstrap_Confidence_Intervals.pdf, p. 6).",
       "answerable": true,
       "abstained": false,
       "retrieved_sources": [
@@ -123,7 +123,7 @@
     {
       "id": "b08",
       "question": "For the lognormal population at n = 20, in what percentage of samples does the Student-t interval miss below the true mean?",
-      "answer": "The Student-t interval misses below the true mean in **12.7%** of samples (source: papers/Paper1_Bootstrap_Confidence_Intervals.pdf:4).",
+      "answer": "The Student-t interval misses below the true mean in **12.7% of samples** for the lognormal population at \\(n=20\\). (Paper1_Bootstrap_Confidence_Intervals.pdf, p. 4)",
       "answerable": true,
       "abstained": false,
       "retrieved_sources": [
@@ -139,7 +139,7 @@
     {
       "id": "b09",
       "question": "What is the Monte Carlo standard error of a coverage estimate near 0.95 in the bootstrap study?",
-      "answer": "The Monte Carlo standard error is approximately 0.0031 (about 0.31 percentage points). (source: papers/Paper1_Bootstrap_Confidence_Intervals.pdf)",
+      "answer": "The Monte Carlo standard error is approximately **0.0031** (about **0.31 percentage points**) (Paper1_Bootstrap_Confidence_Intervals.pdf, p. 3).",
       "answerable": true,
       "abstained": false,
       "retrieved_sources": [
@@ -155,7 +155,7 @@
     {
       "id": "b10",
       "question": "Which interval had the lowest coverage in 16 of the 20 settings?",
-      "answer": "The plain percentile interval had the lowest coverage in 16 of the 20 settings (source: papers/Paper1_Bootstrap_Confidence_Intervals.pdf, p. 6).",
+      "answer": "The **percentile interval** had the lowest coverage in 16 of the 20 settings. (Paper1_Bootstrap_Confidence_Intervals.pdf, pp. 3, 5)",
       "answerable": true,
       "abstained": false,
       "retrieved_sources": [
@@ -165,13 +165,13 @@
         "papers/Paper1_Bootstrap_Confidence_Intervals.pdf",
         "papers/Paper1_Bootstrap_Confidence_Intervals.pdf"
       ],
-      "retrieval_hit": true,
+      "retrieval_hit": false,
       "correct": true
     },
     {
       "id": "b11",
       "question": "Which interval does the bootstrap study recommend for roughly symmetric data?",
-      "answer": "The study recommends the Student-t interval for roughly symmetric data, for any sample size. (source: papers/Paper1_Bootstrap_Confidence_Intervals.pdf)",
+      "answer": "The study recommends the **Student-t interval** for roughly symmetric data, at any sample size. (Paper1_Bootstrap_Confidence_Intervals.pdf, pp. 6–7)",
       "answerable": true,
       "abstained": false,
       "retrieved_sources": [
@@ -187,7 +187,7 @@
     {
       "id": "n01",
       "question": "How many classifiers were compared in the label noise study?",
-      "answer": "Seven classifiers were compared (source:papers/Paper2_Label_Noise_Classifiers.pdf:2).",
+      "answer": "Seven classifiers were compared. (Paper2_Label_Noise_Classifiers.pdf, p. 1)",
       "answerable": true,
       "abstained": false,
       "retrieved_sources": [
@@ -203,7 +203,7 @@
     {
       "id": "n02",
       "question": "Which three datasets were used in the label noise study?",
-      "answer": "The three datasets were Breast Cancer (Wisconsin Diagnostic), Wine, and Digits (8×8 handwritten) (source: papers/Paper2_Label_Noise_Classifiers.pdf:2).",
+      "answer": "The three datasets were Breast Cancer (Wisconsin Diagnostic), Wine, and Digits (8 × 8 handwritten). (Paper2_Label_Noise_Classifiers.pdf, pp. 2–3)",
       "answerable": true,
       "abstained": false,
       "retrieved_sources": [
@@ -219,7 +219,7 @@
     {
       "id": "n03",
       "question": "How many random train-test splits were used for each dataset in the label noise study?",
-      "answer": "20 random stratified train–test splits were used for each dataset (source: papers/Paper2_Label_Noise_Classifiers.pdf, p. 3).",
+      "answer": "Each dataset used 20 random stratified 70/30 train–test splits. (Paper2_Label_Noise_Classifiers.pdf, p. 3)",
       "answerable": true,
       "abstained": false,
       "retrieved_sources": [
@@ -235,7 +235,7 @@
     {
       "id": "n04",
       "question": "On Breast Cancer, what accuracy does 1-NN fall to at noise rate 0.4?",
-      "answer": "On Breast Cancer, 1-NN falls to an accuracy of **0.582** at noise rate 0.4 (source: papers/Paper2_Label_Noise_Classifiers.pdf, p. 3).",
+      "answer": "1-NN falls to an accuracy of **0.582** on Breast Cancer at noise rate 0.4. (Paper2_Label_Noise_Classifiers.pdf, p. 4)",
       "answerable": true,
       "abstained": false,
       "retrieved_sources": [
@@ -251,7 +251,7 @@
     {
       "id": "n05",
       "question": "What is the plurality margin at noise rate 0.4 for a binary problem (K = 2)?",
-      "answer": "The plurality margin is **0.20** for a binary problem at noise rate 0.4 (source: papers/Paper2_Label_Noise_Classifiers.pdf).",
+      "answer": "The plurality margin is **0.20** for a binary problem at noise rate 0.4. (Paper2_Label_Noise_Classifiers.pdf, p. 2)",
       "answerable": true,
       "abstained": false,
       "retrieved_sources": [
@@ -267,7 +267,7 @@
     {
       "id": "n06",
       "question": "What is the mean absolute error of the memorization model's predictions?",
-      "answer": "The mean absolute error is **0.013** (source: papers/Paper2_Label_Noise_Classifiers.pdf).",
+      "answer": "The memorization model’s predictions have a mean absolute error of 1.3 percentage points (0.013). (Paper2_Label_Noise_Classifiers.pdf, p. 1; p. 4)",
       "answerable": true,
       "abstained": false,
       "retrieved_sources": [
@@ -283,7 +283,7 @@
     {
       "id": "n07",
       "question": "Under noise rate 0.4, what is the best regularization value C for logistic regression?",
-      "answer": "The best regularization value is **C = 0.01** under noise rate 0.4 (source: papers/Paper2_Label_Noise_Classifiers.pdf).",
+      "answer": "At a noise rate of 0.4, the best regularization value for logistic regression is **C = 0.01** on all three datasets. (Paper2_Label_Noise_Classifiers.pdf, pp. 5–6)",
       "answerable": true,
       "abstained": false,
       "retrieved_sources": [
@@ -299,7 +299,7 @@
     {
       "id": "n08",
       "question": "With variance smoothing of 10^-1, what accuracy does Gaussian naive Bayes reach on Digits at noise rate 0.4?",
-      "answer": "Gaussian naive Bayes reaches an accuracy of **0.877** (source: papers/Paper2_Label_Noise_Classifiers.pdf).",
+      "answer": "Gaussian naive Bayes reaches an accuracy of **0.877** on Digits at noise rate 0.4 with variance smoothing of \\(10^{-1}\\). (Paper2_Label_Noise_Classifiers.pdf, p. 6)",
       "answerable": true,
       "abstained": false,
       "retrieved_sources": [
@@ -315,7 +315,7 @@
     {
       "id": "n09",
       "question": "How many trees does the random forest in the label noise study use?",
-      "answer": "The random forest uses 200 trees (source: papers/Paper2_Label_Noise_Classifiers.pdf, page 2).",
+      "answer": "The random forest uses 200 trees. (Paper2_Label_Noise_Classifiers.pdf, p. 3)",
       "answerable": true,
       "abstained": false,
       "retrieved_sources": [
@@ -331,7 +331,7 @@
     {
       "id": "n10",
       "question": "What does the label noise study call classifiers like 1-NN and an unpruned decision tree?",
-      "answer": "The study calls classifiers like 1-NN and an unpruned decision tree **“memorizers”** (source: papers/Paper2_Label_Noise_Classifiers.pdf:4).",
+      "answer": "They are called **memorizers**. (Paper2_Label_Noise_Classifiers.pdf, p. 1)",
       "answerable": true,
       "abstained": false,
       "retrieved_sources": [
@@ -347,7 +347,7 @@
     {
       "id": "n11",
       "question": "Why does Gaussian naive Bayes collapse on the Digits dataset?",
-      "answer": "Digits has many border pixels that are almost always zero, producing extremely small within-class variances. With the default smoothing of \\(10^{-9}\\), those variances remain tiny, so classes with especially small variances receive an outsized likelihood bonus for test points that are zero on those pixels. Label noise changes which classes retain these near-zero variances, making predictions erratic and often concentrated in just a few classes. (source: papers/Paper2_Label_Noise_Classifiers.pdf, §4.5)\n\nThe provided metadata does not include page numbers.",
+      "answer": "Many Digits features are border pixels that are almost always zero, so their within-class variances can be extremely small. With the default smoothing of only \\(10^{-9}\\) times the largest feature variance, Gaussian naive Bayes can assign a large likelihood bonus to classes with many such near-zero variances when a test image is zero on those pixels. Label noise changes which classes retain these variances, making predictions erratic and often concentrated in a few classes. (Paper2_Label_Noise_Classifiers.pdf, p. 6)",
       "answerable": true,
       "abstained": false,
       "retrieved_sources": [
@@ -363,7 +363,7 @@
     {
       "id": "u01",
       "question": "What learning rate was used to train the neural network?",
-      "answer": "I don't know based on the provided documents. The context does not describe training a neural network or specify a learning rate.",
+      "answer": "I don't know based on the provided documents.",
       "answerable": false,
       "abstained": true,
       "retrieved_sources": [
@@ -423,11 +423,11 @@
       "answerable": false,
       "abstained": true,
       "retrieved_sources": [
-        "papers/Paper1_Bootstrap_Confidence_Intervals.pdf",
         "papers/Paper2_Label_Noise_Classifiers.pdf",
         "papers/Paper2_Label_Noise_Classifiers.pdf",
-        "papers/Paper1_Bootstrap_Confidence_Intervals.pdf",
-        "papers/Paper2_Label_Noise_Classifiers.pdf"
+        "papers/Paper2_Label_Noise_Classifiers.pdf",
+        "papers/Paper2_Label_Noise_Classifiers.pdf",
+        "papers/Paper1_Bootstrap_Confidence_Intervals.pdf"
       ]
     }
   ]

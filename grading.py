@@ -4,8 +4,8 @@ import re
 
 IDK_PHRASE = "i don't know"
 
-# "(papers/Paper1.pdf:7192; papers/Paper1.pdf:8206)" or "(source:5080)"
-CITATION = re.compile(r"\([^()]*(?:\.pdf|source:)[^()]*\)|\S+\.pdf(?::\d+)?", re.IGNORECASE)
+# "(Paper1.pdf, p. 3; Paper2.pdf, p. 5)", or the older "(papers/Paper1.pdf:7192)" and "(source:5080)"
+CITATION = re.compile(r"\([^()]*(?:\.pdf|source:)[^()]*\)|\S+\.pdf(?::\d+|,? pp?\. ?\d+(?:[-\u2013]\d+)?)?", re.IGNORECASE)
 
 
 def normalize(text):
