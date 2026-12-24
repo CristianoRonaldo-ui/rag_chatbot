@@ -94,6 +94,8 @@ def build_retriever(splits, k=TOP_K):
     vectorstore = FAISS.from_documents(
         documents=splits,
         embedding=embeddings,
+        # The index itself is L2 (IndexFlatL2). OpenAI vectors have length 1, so the
+        # ranking is the same as cosine; this setting only changes the relevance score.
         distance_strategy=DistanceStrategy.COSINE,
     )
     # Plain top-k search: always return the k closest chunks.

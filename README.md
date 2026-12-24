@@ -6,7 +6,7 @@ A retrieval-augmented generation (RAG) chatbot that answers questions **only** f
 
 1. **Load:** `PyPDFDirectoryLoader` reads every PDF in `papers/`. The pages are joined, and the position where each page starts is kept.
 2. **Split:** `RecursiveCharacterTextSplitter` cuts the text into ~1,200-character chunks with 200 characters of overlap, and records the page(s) each chunk covers.
-3. **Embed & index:** chunks are embedded with `text-embedding-3-large` and stored in a FAISS index (cosine distance).
+3. **Embed & index:** chunks are embedded with `text-embedding-3-large` and stored in a FAISS index that compares them by L2 distance. OpenAI embeddings have length 1, so this ranks chunks in the same order as cosine similarity.
 4. **Retrieve:** the 5 chunks closest to the question are returned.
 5. **Generate:** `gpt-6-luna` answers using only the retrieved context, where each chunk is labelled with its file and page, and cites them as `(file.pdf, p. 3)`. If the answer is not in the context, it must reply *"I don't know based on the provided documents."*
 
@@ -124,7 +124,7 @@ OpenAI shut down `gpt-5-mini` on 11 December 2026, so the chatbot now uses `gpt-
 
 ### What the evaluation uncovered
 
-The original retriever used `search_type="similarity_score_threshold"` with `score_threshold=0.0`, which looks like "keep everything". It was not. With this FAISS setup the relevance score works out to roughly `2·cos − 1`, so a threshold of 0.0 silently required a cosine similarity of about 0.5, and LangChain warned that scores fell outside 0–1.
+The original retriever used `search_type="similarity_score_threshold"` with `score_threshold=0.0`, which looks like "keep everything". It was not. FAISS returns the squared L2 distance, `2 − 2·cos` for these vectors, and LangChain computes the score as `1 − distance`. The relevance score is therefore roughly `2·cos − 1`, so a threshold of 0.0 silently required a cosine similarity of about 0.5, and LangChain warned that scores fell outside 0–1.
 
 Two consequences only showed up once retrieval was measured on its own:
 
